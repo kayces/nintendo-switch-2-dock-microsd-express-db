@@ -7,6 +7,8 @@ Open hardware compatibility dataset auditing **29 Nintendo Switch 2 TV docks, HD
 > - [Firmware 21.0+/22.x Third-Party Dock Compatibility Checker](https://switch2-compat.web-tools-box.com/dock-firmware-compatibility-checker/)
 > - [microSD Express (`EX`) vs. UHS-I Trap Checker & Storage Capacity Planner](https://switch2-compat.web-tools-box.com/microsd-express-compatibility-checker/)
 > - [60W (`20V/3A`) Docked Power & Airline-Legal Power Bank Runtime Planner](https://switch2-compat.web-tools-box.com/60w-pd-battery-charger-planner/)
+> - Grip-Case × Tempered Glass Millimeter Dock Fit (5 Languages): **[EN (`/grip-dock-fit/`)](https://switch2-compat.web-tools-box.com/grip-dock-fit/)** · **[DE (`/de/grip-dock-fit/`)](https://switch2-compat.web-tools-box.com/de/grip-dock-fit/)** · **[FR (`/fr/grip-dock-fit/`)](https://switch2-compat.web-tools-box.com/fr/grip-dock-fit/)** · **[ES (`/es/grip-dock-fit/`)](https://switch2-compat.web-tools-box.com/es/grip-dock-fit/)** · **[JA (`/ja/grip-dock-fit/`)](https://switch2-compat.web-tools-box.com/ja/grip-dock-fit/)**
+> - iPad/MacBook UVC Screen & 120Hz Display Traps (5 Languages): **[EN (`/display-capture-120hz/`)](https://switch2-compat.web-tools-box.com/display-capture-120hz/)** · **[DE (`/de/display-capture-120hz/`)](https://switch2-compat.web-tools-box.com/de/display-capture-120hz/)** · **[FR (`/fr/display-capture-120hz/`)](https://switch2-compat.web-tools-box.com/fr/display-capture-120hz/)** · **[ES (`/es/display-capture-120hz/`)](https://switch2-compat.web-tools-box.com/es/display-capture-120hz/)** · **[JA (`/ja/display-capture-120hz/`)](https://switch2-compat.web-tools-box.com/ja/display-capture-120hz/)**
 
 ## Dataset Files
 
@@ -15,6 +17,8 @@ Open hardware compatibility dataset auditing **29 Nintendo Switch 2 TV docks, HD
 | [`switch2-compatibility.json`](./switch2-compatibility.json) | Full structured JSON (29 docks, microSD cards, and 60W+ USB-PD power accessories + 16 Switch 2 game footprints) |
 | [`switch2-compatibility.csv`](./switch2-compatibility.csv) | Flat CSV of all 29 hardware compatibility verdicts (`green` Native Pass, `yellow` Windows PC Firmware Flash Required, `red` Hardware Incompatible / UHS-I Trap) |
 | [`switch2-game-sizes.csv`](./switch2-game-sizes.csv) | 16 verified Nintendo Switch 2 & Game-Key Card install footprints (up to 92 GB per game) |
+| [`switch2-grip-cases-dock-clearance-mm.json`](./switch2-grip-cases-dock-clearance-mm.json) / [`switch2-grip-cases-dock-clearance-mm.csv`](./switch2-grip-cases-dock-clearance-mm.csv) | 14 grip cases (`dbrand Killswitch`, `Genki Force Field 2`, `Satisfye ZenGrip 2`, `Savage Raven NeoGrip`, `Mumba Blade`) × `0.33 mm` tempered glass OEM dock millimeter tolerance audit |
+| [`switch2-uvc-capture-120hz-display.json`](./switch2-uvc-capture-120hz-display.json) / [`switch2-uvc-capture-120hz-display.csv`](./switch2-uvc-capture-120hz-display.csv) | 7 iPad/MacBook UVC capture & 1440p/120Hz HDMI 2.0/2.1 display scenarios + 9 audited capture cards (`Genki ShadowCast 3 Pro`, `Elgato 4K X`) |
 
 ## 3 Critical Nintendo Switch 2 Hardware Rules (Firmware 21.0.0 / 22.x / 23.0.0)
 
@@ -93,6 +97,41 @@ Comparison: [Anker 737 (140W, 86.4Wh) vs. INIU P63 (100W, 91Wh, 392g)](https://s
 | **Pokémon Legends: Z-A – Switch 2 Edition** | `NINTENDO` | 10.0 GB | ~10 GB · Switch 2 resolution & framerate patch |
 | **10× Indie Classics (Silksong, Balatro, Celeste, etc.)** | `INDIE` | 18.0 GB | ~18 GB combined · Typical travel indie rotation |
 
+## 5. 14 Grip Cases × Tempered Glass OEM Dock Millimeter Clearance
+
+Bare Nintendo Switch 2 measures **`13.90 mm`**; the official enclosed OEM dock begins scratching `0.33 mm` tempered glass past **`15.35 mm`** and hard-jams above **`15.65 mm`** (or bottom USB-C lip `> 1.20 mm`). Compare: [Dockable Grip Case vs. Slotless Genki Covert Dock 3](https://switch2-compat.web-tools-box.com/dockable-grip-case-vs-slotless-genki-covert-dock-3/).
+
+| Grip Case / Armor | Rear Shell (`mm`) | Bottom USB-C Lip | Total w/ `0.33 mm` Glass | Official OEM Dock Verdict |
+|---|---|---|---|---|
+| [dbrand Killswitch Case (Switch 2 Heavy Armor)](https://switch2-compat.web-tools-box.com/dbrand-killswitch-switch-2-dock-fit/) | `2.6 mm` | `1.8 mm` | `16.83 mm` | **HARD FAIL (Slotless Dock / Extender Req)** |
+| [Spigen Rugged Armor/Dual Grip (Heavy TPU)](https://switch2-compat.web-tools-box.com/spigen-rugged-armor-switch-2-trap/) | `2.8 mm` | `2.2 mm` | `17.03 mm` | **HARD FAIL (Slotless Dock / Extender Req)** |
+| [JSAUX ModCase Heavy Modular Shell (Switch 2)](https://switch2-compat.web-tools-box.com/grip-dock-fit/) | `2.5 mm` | `1.7 mm` | `16.73 mm` | **HARD FAIL (Slotless Dock / Extender Req)** |
+| [Mumba Titan Series (Kickstand + Card Storage)](https://switch2-compat.web-tools-box.com/grip-dock-fit/) | `2.1 mm` | `1.4 mm` | `16.33 mm` | **HARD FAIL (Slotless Dock / Extender Req)** |
+| [Generic Thick Silicone/Clear Hard Bumper (~3.0 mm)](https://switch2-compat.web-tools-box.com/grip-dock-fit/) | `3.0 mm` | `2.0 mm` | `17.23 mm` | **HARD FAIL (Slotless Dock / Extender Req)** |
+| [Mumba Blade Series Grip Case (~1.5 mm TPU)](https://switch2-compat.web-tools-box.com/mumba-blade-switch-2-case/) | `1.5 mm` | `0.9 mm` | `15.73 mm` | **HARD FAIL (Slotless Dock / Extender Req)** |
+| [Savage Raven (Skull & Co.) NeoGrip (~1.3 mm PC)](https://switch2-compat.web-tools-box.com/savage-raven-neogrip-switch-2/) | `1.3 mm` | `0.4 mm` | `15.53 mm` | **TIGHT FIT (Scratch Risk w/ 0.33mm Glass)** |
+| [Genki Force Field 2 (~1.1 mm Slim Hinged Shell)](https://switch2-compat.web-tools-box.com/genki-force-field-2/) | `1.1 mm` | `0.0 mm` | `15.33 mm` | **DOCKABLE PASS (OEM Slot Clears)** |
+| [Genki Grips Split Shell (~1.2 mm Modular)](https://switch2-compat.web-tools-box.com/genki-grips-switch-2/) | `1.2 mm` | `0.2 mm` | `15.43 mm` | **TIGHT FIT (Scratch Risk w/ 0.33mm Glass)** |
+| [ProCase Dockable Grip Case + Front Lid (~1.15 mm · $21.99)](https://switch2-compat.web-tools-box.com/procase-dockable-grip-case-switch-2/) | `1.15 mm` | `0.0 mm` | `15.38 mm` | **TIGHT FIT (Scratch Risk w/ 0.33mm Glass)** |
+| [IINE Ergonomic Grip Protective Case](https://switch2-compat.web-tools-box.com/iine-ergonomic-grip-case-switch-2/) | `1.25 mm` | `0.2 mm` | `15.48 mm` | **TIGHT FIT (Scratch Risk w/ 0.33mm Glass)** |
+| [Satisfye ZenGrip 2 (0.0 mm Open-Back Cradle)](https://switch2-compat.web-tools-box.com/satisfye-zengrip-2-switch-2/) | `0.0 mm` | `0.0 mm` | `14.23 mm` | **DOCKABLE PASS (OEM Slot Clears)** |
+| [Spigen Nano Pop (Slim Multi-Piece Dockable)](https://switch2-compat.web-tools-box.com/grip-dock-fit/) | `1.2 mm` | `0.3 mm` | `15.43 mm` | **TIGHT FIT (Scratch Risk w/ 0.33mm Glass)** |
+| [Bare Nintendo Switch 2 (No Case · 13.90 mm)](https://switch2-compat.web-tools-box.com/grip-dock-fit/) | `0.0 mm` | `0.0 mm` | `14.23 mm` | **DOCKABLE PASS (OEM Slot Clears)** |
+
+## 6. iPad / MacBook UVC Capture Screen & `1440p / 120Hz` Display Matrix
+
+Direct USB-C to USB-C from Switch 2 to an iPad Pro/Air or MacBook outputs a **permanent black screen** (both devices are display hosts — a UVC HDMI capture card like [`Genki ShadowCast 3 Pro`](https://switch2-compat.web-tools-box.com/genki-shadowcast-3-pro/) is mandatory!). Compare: [Elgato 4K X vs. Genki ShadowCast 3 Pro](https://switch2-compat.web-tools-box.com/elgato-4k-x-vs-genki-shadowcast-3-pro/) · [iPad + ShadowCast vs. Portable 120Hz Monitor](https://switch2-compat.web-tools-box.com/ipad-shadowcast-vs-portable-120hz-monitor-switch-2/) · [1440p 120Hz Grayed-Out HDMI 2.0 Trap](https://switch2-compat.web-tools-box.com/switch-2-1440p-120hz-grayed-out-hdmi-20-trap/).
+
+| Display / Capture Scenario | Engineering Verdict | Max Output | Required Cable / Hardware |
+|---|---|---|---|
+| [iPad Pro/Air (USB-C) ← Direct USB-C to USB-C Cable from Switch 2](https://switch2-compat.web-tools-box.com/ipad-usbc-as-switch-2-screen-setup/) | `RED` RED TRAP · DIRECT USB-C = PERMANENT BLACK SCREEN | 0 Video (Direct Cable) → 1080p60/4K60 via Covert Dock 3 + ShadowCast 3 | Genki Covert Dock 3 + 48Gbps HDMI 2.1 + ShadowCast 3 (iPadOS 17+ UVC) |
+| [Older Lightning iPad (9th Gen/Older) ← Attempting UVC Capture](https://switch2-compat.web-tools-box.com/ipad-usbc-as-switch-2-screen-setup/) | `RED` RED HARDWARE LIMIT · LIGHTNING IPAD NO UVC | Unsupported on Lightning Port (USB 2.0 480Mbps cap) | Switch to USB-C iPad/MacBook + ShadowCast 3, or TV/Monitor + Covert Dock 3 |
+| [MacBook Air/Pro or Windows Laptop ← Direct USB-C or Laptop HDMI Port](https://switch2-compat.web-tools-box.com/macbook-laptop-as-switch-2-screen-setup/) | `RED` RED TRAP · LAPTOP PORTS ARE VIDEO OUTPUT-ONLY | 0 Video (Direct) → 1080p60/4K60 UVC via Covert Dock 3 + ShadowCast 3 | Genki Covert Dock 3 + Genki HDMI 2.1 Cable + Genki ShadowCast 3/3 Pro |
+| [USB-C iPad (iPadOS 17+) or MacBook ← Genki Covert Dock 3 + ShadowCast 3/3 Pro](https://switch2-compat.web-tools-box.com/genki-shadowcast-3-pro/) | `GREEN` VERIFIED PASS · POCKET IPAD/MACBOOK SCREEN BOM | Up to 4K60/1080p120 UVC (1080p60 SDR recommended for lowest iPad latency) | Genki Covert Dock 3 + Genki 48Gbps HDMI 2.1 Cable + Genki ShadowCast 3/3 Pro |
+| [1440p 144Hz Older Gaming Monitor (HDMI 2.0 18Gbps) — 120Hz/1440p Grayed Out!](https://switch2-compat.web-tools-box.com/switch-2-1440p-120hz-grayed-out-hdmi-20-trap/) | `RED` RED BOTTLENECK · 18GBPS HDMI 2.0 OVERFLOW/EDID LOCK | 1440p 120Hz SDR (HDR OFF!) or 1080p 120Hz · Never 4K120 | Verified 48Gbps Ultra High Speed HDMI 2.1 Cable (replace old Switch 1 HDMI 1.4 cord) |
+| [OBS Studio + Capture Card (ShadowCast/Elgato 4K X/HD60 X/GC553G2) — Black Screen!](https://switch2-compat.web-tools-box.com/switch-2-1440p-120hz-grayed-out-hdmi-20-trap/) | `RED` RED CAPTURE TRAP · OBS HDCP/EDID/18GBPS BLACK SCREEN | 4K60/1440p120 (HDMI 2.1 Card) · 1080p60/1440p60 SDR (HDMI 2.0 Card) | 48Gbps HDMI 2.1 on BOTH In & Out + True 10Gbps USB 3.2 Gen 2 Port on PC/Mac |
+| [HDMI 2.1 4K120 TV/Monitor (LG OLED/Sony/Samsung) + 48Gbps Cable](https://switch2-compat.web-tools-box.com/genki-hdmi-21-48gbps-cable/) | `GREEN` FULL HDMI 2.1 PASS · 4K60 HDR & 1440P 120HZ READY | 4K 60Hz HDR10 OR 1440p/1080p 120Hz (Game-Dependent) | Included Switch 2 Ultra High Speed or Genki 48Gbps HDMI 2.1 Cable ($19.99) |
+
 ## License
 
-MIT License. Independent hardware testing & specification reference; not affiliated with or endorsed by Nintendo Co., Ltd. Last synced: `2026-12-22`.
+MIT License. Independent hardware testing & specification reference; not affiliated with or endorsed by Nintendo Co., Ltd. Last synced: `2026-12-25`.

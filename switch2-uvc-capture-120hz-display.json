@@ -1,0 +1,189 @@
+{
+  "updated": "2026-12-25",
+  "scope": "Nintendo Switch 2 iPad/MacBook USB-C UVC Screen Setup, 1440p/120Hz HDMI 2.0 Grayed-Out Traps & Capture Card Audit",
+  "localized_tool_hubs": {
+    "en": "https://switch2-compat.web-tools-box.com/display-capture-120hz/",
+    "de": "https://switch2-compat.web-tools-box.com/de/display-capture-120hz/",
+    "fr": "https://switch2-compat.web-tools-box.com/fr/display-capture-120hz/",
+    "es": "https://switch2-compat.web-tools-box.com/es/display-capture-120hz/",
+    "ja": "https://switch2-compat.web-tools-box.com/ja/display-capture-120hz/"
+  },
+  "display_scenarios": [
+    {
+      "id": "ipad-direct-usbc",
+      "group": "screen",
+      "scenario_label": "iPad Pro/Air (USB-C) \u2190 Direct USB-C to USB-C Cable from Switch 2",
+      "verdict": "red",
+      "badge": "RED TRAP \u00b7 DIRECT USB-C = PERMANENT BLACK SCREEN",
+      "max_resolution_hz": "0 Video (Direct Cable) \u2192 1080p60/4K60 via Covert Dock 3 + ShadowCast 3",
+      "cable_or_capture_req": "Genki Covert Dock 3 + 48Gbps HDMI 2.1 + ShadowCast 3 (iPadOS 17+ UVC)",
+      "hdcp_fix": "Turn Switch 2 VRR & HDR Off for lowest latency in Genki Studio/Orion",
+      "headline": "BLOCKED: A USB-C to USB-C cable CANNOT turn your iPad into a Switch 2 screen!",
+      "detail_url": "https://switch2-compat.web-tools-box.com/ipad-usbc-as-switch-2-screen-setup/"
+    },
+    {
+      "id": "ipad-lightning",
+      "group": "screen",
+      "scenario_label": "Older Lightning iPad (9th Gen/Older) \u2190 Attempting UVC Capture",
+      "verdict": "red",
+      "badge": "RED HARDWARE LIMIT \u00b7 LIGHTNING IPAD NO UVC",
+      "max_resolution_hz": "Unsupported on Lightning Port (USB 2.0 480Mbps cap)",
+      "cable_or_capture_req": "Switch to USB-C iPad/MacBook + ShadowCast 3, or TV/Monitor + Covert Dock 3",
+      "hdcp_fix": "Hardware port limitation \u2014 no app can unlock Lightning UVC",
+      "headline": "INCOMPATIBLE: Lightning iPads do NOT support iPadOS 17+ USB-C UVC capture!",
+      "detail_url": "https://switch2-compat.web-tools-box.com/ipad-usbc-as-switch-2-screen-setup/"
+    },
+    {
+      "id": "macbook-direct",
+      "group": "screen",
+      "scenario_label": "MacBook Air/Pro or Windows Laptop \u2190 Direct USB-C or Laptop HDMI Port",
+      "verdict": "red",
+      "badge": "RED TRAP \u00b7 LAPTOP PORTS ARE VIDEO OUTPUT-ONLY",
+      "max_resolution_hz": "0 Video (Direct) \u2192 1080p60/4K60 UVC via Covert Dock 3 + ShadowCast 3",
+      "cable_or_capture_req": "Genki Covert Dock 3 + Genki HDMI 2.1 Cable + Genki ShadowCast 3/3 Pro",
+      "hdcp_fix": "Disable Switch 2 VRR; add ShadowCast audio input inside OBS/Genki Arcade",
+      "headline": "BLOCKED: MacBook USB-C & Laptop HDMI ports CANNOT accept Switch 2 video input!",
+      "detail_url": "https://switch2-compat.web-tools-box.com/macbook-laptop-as-switch-2-screen-setup/"
+    },
+    {
+      "id": "genki-dual-bundle-pass",
+      "group": "screen",
+      "scenario_label": "USB-C iPad (iPadOS 17+) or MacBook \u2190 Genki Covert Dock 3 + ShadowCast 3/3 Pro",
+      "verdict": "green",
+      "badge": "VERIFIED PASS \u00b7 POCKET IPAD/MACBOOK SCREEN BOM",
+      "max_resolution_hz": "Up to 4K60/1080p120 UVC (1080p60 SDR recommended for lowest iPad latency)",
+      "cable_or_capture_req": "Genki Covert Dock 3 + Genki 48Gbps HDMI 2.1 Cable + Genki ShadowCast 3/3 Pro",
+      "hdcp_fix": "Set Switch 2 VRR = Off; close YouTube/Netflix apps before launching Genki Studio",
+      "headline": "PASS: Complete Pocket Dual-Item Bundle ($129.98\u2013$159.98) Turns iPad/MacBook into Switch 2 Screen!",
+      "detail_url": "https://switch2-compat.web-tools-box.com/genki-shadowcast-3-pro/"
+    },
+    {
+      "id": "hdmi20-1440p120-hdr-trap",
+      "group": "120hz",
+      "scenario_label": "1440p 144Hz Older Gaming Monitor (HDMI 2.0 18Gbps) \u2014 120Hz/1440p Grayed Out!",
+      "verdict": "red",
+      "badge": "RED BOTTLENECK \u00b7 18GBPS HDMI 2.0 OVERFLOW/EDID LOCK",
+      "max_resolution_hz": "1440p 120Hz SDR (HDR OFF!) or 1080p 120Hz \u00b7 Never 4K120",
+      "cable_or_capture_req": "Verified 48Gbps Ultra High Speed HDMI 2.1 Cable (replace old Switch 1 HDMI 1.4 cord)",
+      "hdcp_fix": "Switch 2 Settings \u2192 Display \u2192 HDR = OFF, ALLM = OFF, Resolution = Manual 1440p \u2192 Toggle 120Hz ON",
+      "headline": "120Hz GRAYED OUT: 1440p 120Hz + HDR Exceeds HDMI 2.0's 18Gbps Ceiling (or Monitor Locks HDMI to 60Hz)!",
+      "detail_url": "https://switch2-compat.web-tools-box.com/switch-2-1440p-120hz-grayed-out-hdmi-20-trap/"
+    },
+    {
+      "id": "obs-hdcp-black-screen",
+      "group": "120hz",
+      "scenario_label": "OBS Studio + Capture Card (ShadowCast/Elgato 4K X/HD60 X/GC553G2) \u2014 Black Screen!",
+      "verdict": "red",
+      "badge": "RED CAPTURE TRAP \u00b7 OBS HDCP/EDID/18GBPS BLACK SCREEN",
+      "max_resolution_hz": "4K60/1440p120 (HDMI 2.1 Card) \u00b7 1080p60/1440p60 SDR (HDMI 2.0 Card)",
+      "cable_or_capture_req": "48Gbps HDMI 2.1 on BOTH In & Out + True 10Gbps USB 3.2 Gen 2 Port on PC/Mac",
+      "hdcp_fix": "Close YouTube/media apps \u2192 Unplug dock/USB 10s \u2192 Switch 2 HDR & VRR OFF \u2192 Capture EDID = Display",
+      "headline": "OBS BLACK SCREEN FIX: Clear HDCP, Force EDID = 'Display', and Match Custom Resolution!",
+      "detail_url": "https://switch2-compat.web-tools-box.com/switch-2-1440p-120hz-grayed-out-hdmi-20-trap/"
+    },
+    {
+      "id": "hdmi21-tv-pass",
+      "group": "120hz",
+      "scenario_label": "HDMI 2.1 4K120 TV/Monitor (LG OLED/Sony/Samsung) + 48Gbps Cable",
+      "verdict": "green",
+      "badge": "FULL HDMI 2.1 PASS \u00b7 4K60 HDR & 1440P 120HZ READY",
+      "max_resolution_hz": "4K 60Hz HDR10 OR 1440p/1080p 120Hz (Game-Dependent)",
+      "cable_or_capture_req": "Included Switch 2 Ultra High Speed or Genki 48Gbps HDMI 2.1 Cable ($19.99)",
+      "hdcp_fix": "Enable 'HDMI Deep Color/Enhanced Signal Format' on your TV's HDMI 2.1 input",
+      "headline": "PASS: Full Switch 2 4K 60Hz HDR & 1440p/1080p 120Hz Unlocked!",
+      "detail_url": "https://switch2-compat.web-tools-box.com/genki-hdmi-21-48gbps-cable/"
+    }
+  ],
+  "capture_and_display_hardware": [
+    {
+      "slug": "genki-shadowcast-3-pro",
+      "name": "Genki ShadowCast 3/3 Pro",
+      "brand": "Genki",
+      "verdict": "green",
+      "verdict_label": "TOP SWITCH 2 PICK \u00b7 IPAD/MACBOOK/OBS",
+      "price_band": "$59.99\u2013$89.99",
+      "max_video": "Up to 4K 60Hz/1440p 120Hz/1080p 120Hz UVC \u00b7 Pro adds Zero-Latency HDMI Passthrough",
+      "detail_url": "https://switch2-compat.web-tools-box.com/genki-shadowcast-3-pro/"
+    },
+    {
+      "slug": "genki-shadowcast-2-pro-switch-2",
+      "name": "Genki ShadowCast 2/2 Pro",
+      "brand": "Genki",
+      "verdict": "yellow",
+      "verdict_label": "WORKS AT 1080P/4K60 \u00b7 REPLACED BY SHADOWCAST 3",
+      "price_band": "$59.99\u2013$89.99 (SC3 Live)",
+      "max_video": "SC2: 1080p60 UVC \u00b7 SC2 Pro: 4K60 capture + passthrough (Clearance -> ShadowCast 3)",
+      "detail_url": "https://switch2-compat.web-tools-box.com/genki-shadowcast-2-pro-switch-2/"
+    },
+    {
+      "slug": "genki-hdmi-21-48gbps-cable",
+      "name": "Genki 48Gbps HDMI 2.1 Cable",
+      "brand": "Genki",
+      "verdict": "green",
+      "verdict_label": "48GBPS HDMI 2.1 PASS \u00b7 4K60 & 1440P 120HZ",
+      "price_band": "$19.99",
+      "max_video": "48 Gbps Ultra High Speed HDMI 2.1 \u00b7 4K60 HDR, 1440p120, 8K60, VRR & ALLM",
+      "detail_url": "https://switch2-compat.web-tools-box.com/genki-hdmi-21-48gbps-cable/"
+    },
+    {
+      "slug": "ipad-usbc-as-switch-2-screen-setup",
+      "name": "iPad USB-C Switch 2 Screen Trap",
+      "brand": "Apple iPadOS 17+/Genki",
+      "verdict": "red",
+      "verdict_label": "RED TRAP \u00b7 DIRECT USB-C CABLE = BLACK SCREEN",
+      "price_band": "$129\u2013$179 Complete BOM",
+      "max_video": "Direct USB-C to USB-C = 0 Video! Working BOM: Covert Dock 3 + ShadowCast 3 (iPadOS 17+)",
+      "detail_url": "https://switch2-compat.web-tools-box.com/ipad-usbc-as-switch-2-screen-setup/"
+    },
+    {
+      "slug": "macbook-laptop-as-switch-2-screen-setup",
+      "name": "MacBook/Laptop Screen Trap",
+      "brand": "Apple macOS/Windows/Genki",
+      "verdict": "red",
+      "verdict_label": "RED TRAP \u00b7 LAPTOP HDMI/USB-C IS OUTPUT-ONLY",
+      "price_band": "$129\u2013$179 Complete BOM",
+      "max_video": "Laptop HDMI & Thunderbolt ports are OUTPUT-ONLY! Requires Dock + UVC Capture (ShadowCast 3)",
+      "detail_url": "https://switch2-compat.web-tools-box.com/macbook-laptop-as-switch-2-screen-setup/"
+    },
+    {
+      "slug": "elgato-4k-x-switch-2",
+      "name": "Elgato Game Capture 4K X",
+      "brand": "Elgato",
+      "verdict": "green",
+      "verdict_label": "FLAGSHIP HDMI 2.1 PASS \u00b7 4K144/VRR/HDR10",
+      "price_band": "$219\u2013$239",
+      "max_video": "HDMI 2.1 Passthrough up to 4K144 VRR/HDR10 \u00b7 USB 3.2 Gen 2 (10Gbps) Capture up to 4K120",
+      "detail_url": "https://switch2-compat.web-tools-box.com/elgato-4k-x-switch-2/"
+    },
+    {
+      "slug": "elgato-hd60-x-switch-2",
+      "name": "Elgato HD60 X (HDMI 2.0)",
+      "brand": "Elgato",
+      "verdict": "yellow",
+      "verdict_label": "CAUTION \u00b7 HDMI 2.0 18GBPS CAP (4K30 CAPTURE)",
+      "price_band": "$145\u2013$179",
+      "max_video": "HDMI 2.0 (18Gbps) \u00b7 Passthrough 4K60/1440p120 SDR \u00b7 Capture max 1080p60/4K30",
+      "detail_url": "https://switch2-compat.web-tools-box.com/elgato-hd60-x-switch-2/"
+    },
+    {
+      "slug": "avermedia-gc553g2-switch-2",
+      "name": "AVerMedia ULTRA 2.1 GC553G2",
+      "brand": "AVerMedia",
+      "verdict": "green",
+      "verdict_label": "HDMI 2.1 PASS \u00b7 4K144/PARTY CHAT MIX",
+      "price_band": "$229\u2013$299",
+      "max_video": "HDMI 2.1 Passthrough up to 4K144/1440p240 VRR/HDR \u00b7 USB 3.2 Gen 2 10Gbps 4K60 Capture",
+      "detail_url": "https://switch2-compat.web-tools-box.com/avermedia-gc553g2-switch-2/"
+    },
+    {
+      "slug": "switch-2-1440p-120hz-grayed-out-hdmi-20-trap",
+      "name": "120Hz Grayed Out & HDCP Trap",
+      "brand": "HDMI 2.0 EDID/OBS HDCP",
+      "verdict": "red",
+      "verdict_label": "RED TRAP \u00b7 18GBPS HDMI 2.0 LOCK & OBS HDCP",
+      "price_band": "$19.99\u2013$89.99 Fix Gear",
+      "max_video": "HDMI 2.0 (18Gbps) blocks 1440p120 + HDR \u00b7 Legacy 144Hz monitors lock HDMI to 60Hz \u00b7 OBS HDCP = Black Screen",
+      "detail_url": "https://switch2-compat.web-tools-box.com/switch-2-1440p-120hz-grayed-out-hdmi-20-trap/"
+    }
+  ]
+}
